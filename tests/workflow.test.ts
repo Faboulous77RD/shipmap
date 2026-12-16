@@ -41,7 +41,7 @@ describe('ci workflow', () => {
 })
 
 describe('vite config', () => {
-  it('sets base to the repo name', () => {
-    expect(viteConfig).toMatch(/base:\s*'\/shipmap\/'/)
+  it('sets base to the repo name, to the root on Cloudflare Pages, or to VITE_BASE', () => {
+    expect(viteConfig).toMatch(/process\.env\.VITE_BASE \?\? \(process\.env\.CF_PAGES \? '\/' : '\/shipmap\/'\)/)
   })
 })
